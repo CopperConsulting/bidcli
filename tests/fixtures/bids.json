@@ -1,0 +1,6 @@
+[
+  {"agency": "LaPAC", "due": "2026-12-08T14:00:00-06:00", "file": "bids/x/README.md", "id": "J-001", "kind": "lapac", "notes": "first", "status": "target", "title": "Alpha road work"},
+  {"agency": "DOTD / OSP", "due": "2026-12-09T10:00:00-06:00", "file": "bids/y/README.md", "id": "J-002", "kind": "supplies-resell", "notes": "", "status": "open", "title": "Beta supplies", "priority": true},
+  {"agency": "LaPAC", "due": "2026-12-20", "file": "bids/z/README.md", "id": "J-003", "kind": "lapac", "notes": "later", "status": "target", "title": "Gamma \u2014 long job"},
+  {"agency": "City of Baton Rouge", "due": "2026-12-05T09:00:00-06:00", "file": "bids/w/README.md", "id": "J-004", "kind": "services-sub", "notes": "past", "status": "closed", "title": "Delta cleaning"}
+]

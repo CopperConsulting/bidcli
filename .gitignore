@@ -1,0 +1,5 @@
+bidcli.jar
+build/
+*.class
+.kotlin/
+out/

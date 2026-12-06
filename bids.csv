@@ -1,0 +1,7 @@
+id,title,agency,status,due_date,amount
+SAMPLE-001,Office supplies restock,Sample Agency A,open,2026-12-08,12500.00
+SAMPLE-002,Janitorial services - quarterly,Sample Agency B,open,2026-12-10,28750.00
+SAMPLE-003,IT help-desk support,Sample Agency C,watching,2026-12-14,42000.00
+SAMPLE-004,Grounds maintenance,Sample Agency D,open,2026-12-17,19800.00
+SAMPLE-005,Printing services,Sample Agency E,closed,2026-12-05,6400.00
+SAMPLE-006,Vehicle fleet detailing,Sample Agency F,watching,2026-12-22,15300.00

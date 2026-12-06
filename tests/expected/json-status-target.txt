@@ -1,0 +1,7 @@
+LIVE DATA - 4 entries from tests/fixtures/bids.json
+ID           TITLE                              AGENCY             STATUS     DUE                AMOUNT
+-------------------------------------------------------------------------------------------------------
+J-001        Alpha road work                    LaPAC              target     2026-12-08              -
+J-003        Gamma - long job                   LaPAC              target     2026-12-20              -
+-------------------------------------------------------------------------------------------------------
+Total: 2 bid(s)

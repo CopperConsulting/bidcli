@@ -1,0 +1,7 @@
+LIVE DATA - 4 entries from tests/fixtures/bids.json
+ID           TITLE                              AGENCY             STATUS     DUE                AMOUNT
+-------------------------------------------------------------------------------------------------------
+J-001        Alpha road work                    LaPAC              target     2026-12-08              -
+J-002        Beta supplies                      DOTD / OSP         open       2026-12-09              -
+-------------------------------------------------------------------------------------------------------
+Total: 2 bid(s)

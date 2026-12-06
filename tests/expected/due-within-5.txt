@@ -1,0 +1,8 @@
+SAMPLE DATA - 4 entries (sample/demo only; use --data for live bids)
+ID           TITLE                              AGENCY             STATUS     DUE                AMOUNT
+-------------------------------------------------------------------------------------------------------
+T-001        Alpha supplies                     Agency One         open       2026-12-08      $1,000.00
+T-003        Gamma support                      Agency Three       watching   2026-12-09        $750.25
+T-002        Beta services                      Agency Two         open       2026-12-12      $2,500.50
+-------------------------------------------------------------------------------------------------------
+Total: 3 bid(s), $4,250.75

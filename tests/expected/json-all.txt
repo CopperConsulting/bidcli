@@ -1,0 +1,9 @@
+LIVE DATA - 4 entries from tests/fixtures/bids.json
+ID           TITLE                              AGENCY             STATUS     DUE                AMOUNT
+-------------------------------------------------------------------------------------------------------
+J-004        Delta cleaning                     City of Baton Roug closed     2026-12-05              -
+J-001        Alpha road work                    LaPAC              target     2026-12-08              -
+J-002        Beta supplies                      DOTD / OSP         open       2026-12-09              -
+J-003        Gamma - long job                   LaPAC              target     2026-12-20              -
+-------------------------------------------------------------------------------------------------------
+Total: 4 bid(s)
