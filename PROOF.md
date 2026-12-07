@@ -221,3 +221,47 @@ Total: 6 bid(s)
 All three jar counts (4 / 1 / 1) match the fixture exactly. No real bids
 cross-check above exactly. The real bids file was not copied into this
 file was read for this section: `tests/fixtures/bids.json` is the sample
+
+## 5. Container image (Docker/Podman) — added 2026-12-06
+
+Standing owner rules applied to this repo:
+
+- **Rule 1 — no Ollama default:** verified by grep of the whole tree
+  (`grep -riEn 'ollama|11434|localhost' .` → no matches). This repo has
+  **no AI at all**, so nothing was changed for Rule 1.
+- **Rule 2 — Docker or Podman by default:** `Dockerfile` added. It
+  installs exactly the README toolchain (Eclipse Temurin JDK 17 base
+  image + standalone Kotlin compiler 2.2.0 from the JetBrains release),
+  builds the jar with the repo's own `./build.sh`, and runs
+  `java -jar bidcli.jar`. The same file serves both engines; the README
+  now documents both `docker build/run` and `podman build/run` commands,
+  container first, native toolchain install second as the alternative.
+  No secrets or keys in any file or in the image. No compose file
+  (single-binary CLI).
+
+Native re-verification on 2026-12-06 after the container changes
+(same commands as section 3):
+
+```
+$ ./build.sh
+Built bidcli.jar
+$ ./test.sh
+PASS all
+PASS status-open
+PASS due-within-5
+PASS status-open-due-5
+PASS no-match
+PASS json-all
+PASS json-status-target
+PASS json-due-5
+PASS json-no-match
+PASS data-file-exclusive
+ALL TESTS PASSED
+```
+
+**Image build NOT verified:** `which docker podman` on this machine
+found neither engine installed, so the image could not be built here.
+The Dockerfile is written from the exact verified toolchain above, but
+do not treat it as working until a first `docker build -t bidcli .` or
+`podman build -t bidcli .` succeeds on a machine with an engine. No
+engine was installed to check it.

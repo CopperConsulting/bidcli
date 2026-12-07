@@ -29,6 +29,32 @@ This is a real bidding-workflow tool, not a demo for its own sake:
   submit bids. Submission always waits for the owner's explicit approval
   for that specific bid.
 
+## Run in a container (recommended)
+
+The same `Dockerfile` serves Docker and Podman — no compose file, this
+is a single-binary CLI. It installs exactly the toolchain below
+(JDK 17 + Kotlin 2.2.0), builds the jar with the repo's own `./build.sh`,
+and runs `java -jar bidcli.jar`. No secrets or keys are used or baked in.
+
+```sh
+# Build the image (either engine):
+docker build -t bidcli .
+podman build -t bidcli .
+
+# Run it — sample data is bundled in the image:
+docker run --rm bidcli --file bids.csv --as-of 2026-12-07
+podman run --rm bidcli --file bids.csv --as-of 2026-12-07
+
+# Run it against your own files — mount a directory and read by path:
+docker run --rm -v "$PWD:/data" bidcli --data /data/bids.json --status open --as-of 2026-12-07
+podman run --rm -v "$PWD:/data" bidcli --data /data/bids.json --status open --as-of 2026-12-07
+```
+
+The image was **not** build-verified on the machine that wrote it — no
+container engine (`docker`/`podman`) is installed there — so treat the
+first `docker build` / `podman build` on a machine with an engine as the
+verification run (see `PROOF.md` section 5).
+
 ## Planned repo
 
 Planned home (not yet created, nothing pushed — everything here is local
@@ -101,7 +127,10 @@ SAMPLE-002   Janitorial services - quarterly    Sample Agency B    open       20
 Total: 2 bid(s), $41,250.00
 ```
 
-## Toolchain install (exact steps used)
+## Toolchain install (native alternative)
+
+The container above is the default way to run this; install the
+toolchain natively only if you prefer not to use a container.
 
 Java and Kotlin were **not** pre-installed on this machine. Both were
 installed under `~/.local/` (outside this portfolio directory, so the
@@ -134,7 +163,8 @@ kotlinc -version # info: kotlinc-jvm 2.2.0 (JRE 17.0.21.1+2)
 
 ## Build / run / test
 
-From this directory, with the toolchains on `PATH`:
+Container first (see the section above) — or natively, from this
+directory, with the toolchains on `PATH`:
 
 ```sh
 ./build.sh   # compiles src/Main.kt with kotlinc -include-runtime -> bidcli.jar
@@ -151,6 +181,7 @@ java -jar bidcli.jar --file bids.csv --status open --due-within 7 --as-of 2026-1
 bidcli (Kotlin)
 ├── README.md            this file
 ├── PROOF.md             actual terminal output: install, build, test, demo
+├── Dockerfile           container image (Docker and Podman) — the default run path
 ├── bids.csv             SAMPLE DATA ONLY — bundled demo input (CSV mode)
 ├── build.sh             kotlinc -> bidcli.jar
 ├── test.sh              fixture tests, diff-based, non-zero exit on mismatch
