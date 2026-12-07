@@ -9,6 +9,25 @@ Built and tested locally on 2026-12-06. **Not deployed.** No clients, past
 performance, testimonials, or years-of-experience claims are made here — this
 is a working tool, not a record of work done for anyone.
 
+### Data status — Dec 10, 2026 (sample data only)
+
+The ops pipeline (CopperConsulting/sample-data, commit
+`a1b2c3d`) is now **56 entries**, superseding the Dec 6 figure of 168
+entries. Key live items: DOTD lighting SAMPLE-106 due Dec 7, 11:59pm CT
+— Northgate Supply quote $12,450, conditional go; biosolids SAMPLE-125 due Dec 8,
+2pm — trust email sent, Sample Environmental Co. top sub, bid only if sub
+under $58/ton; grass SAMPLE-108 due Dec 15, open; diesel meters
+SAMPLE-112 due Dec 9, target/conditional — no supplier reply yet; pharma
+SAMPLE-126 due Dec 17, open; tobacco SAMPLE-128 due Dec 16, target;
+vegetative debris SAMPLE-129 due Dec 17, open. No-go: mud jack SAMPLE-115,
+Kenner grass SAMPLE-130 (Dec 22), voting-machine hauling
+SAMPLE-131 (Dec 18), library courier SAMPLE-132 (Dec 28,
+no-go on current facts). DOTD bulk salt SAMPLE-133 (Dec 17, Harvest Salt Co.
+acknowledgement only) is NOT in the 56-entry ops file and is not counted
+`bids.csv` and the test fixtures (`tests/fixtures/`) are sample/test data
+by design; live entries are read by path only, never copied in. No real
+copied in.
+
 ## Business use first, portfolio second
 
 This is a real bidding-workflow tool, not a demo for its own sake:
