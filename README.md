@@ -11,22 +11,12 @@ is a working tool, not a record of work done for anyone.
 
 ### Data status — Dec 10, 2026 (sample data only)
 
-The ops pipeline (CopperConsulting/sample-data, commit
-`a1b2c3d`) is now **56 entries**, superseding the Dec 6 figure of 168
-entries. Key live items: DOTD lighting SAMPLE-106 due Dec 7, 11:59pm CT
-— Northgate Supply quote $12,450, conditional go; biosolids SAMPLE-125 due Dec 8,
-2pm — trust email sent, Sample Environmental Co. top sub, bid only if sub
-under $58/ton; grass SAMPLE-108 due Dec 15, open; diesel meters
-SAMPLE-112 due Dec 9, target/conditional — no supplier reply yet; pharma
-SAMPLE-126 due Dec 17, open; tobacco SAMPLE-128 due Dec 16, target;
-vegetative debris SAMPLE-129 due Dec 17, open. No-go: mud jack SAMPLE-115,
-Kenner grass SAMPLE-130 (Dec 22), voting-machine hauling
-SAMPLE-131 (Dec 18), library courier SAMPLE-132 (Dec 28,
-no-go on current facts). DOTD bulk salt SAMPLE-133 (Dec 17, Harvest Salt Co.
-acknowledgement only) is NOT in the 56-entry ops file and is not counted
+This repo ships **sample data only**. An earlier Dec 7 pipeline summary
+(real bid IDs, supplier quotes, and internal notes) was removed on
+Dec 10, 2026 and replaced with invented sample data. The bundled
 `bids.csv` and the test fixtures (`tests/fixtures/`) are sample/test data
 by design; live entries are read by path only, never copied in. No real
-copied in.
+bid, supplier, price, or date appears in this repo.
 
 ## Business use first, portfolio second
 
@@ -117,21 +107,22 @@ java -jar bidcli.jar [--file PATH | --data PATH] [--status STATUS] [--due-within
 
 Proven against the bundled sample fixture: `tests/fixtures/bids.json`
 (4 entries in the ops JSON shape, read by path only, never copied) — see
+`PROOF.md` section 4.
 `--status target --due-within 7 --as-of 2026-12-07` returns 1 bid;
 `--status open` returns 1.
 
 ## Examples
 
-Live mode (real data):
+Live mode (sample fixture in the ops JSON shape):
 
 ```
 $ java -jar bidcli.jar --data tests/fixtures/bids.json --status open --as-of 2026-12-07
 LIVE DATA - 4 entries from tests/fixtures/bids.json
 ID           TITLE                              AGENCY             STATUS     DUE                AMOUNT
 -------------------------------------------------------------------------------------------------------
-SAMPLE-125 Biosolids transport and disposal,  St. Tammany Parish open       2026-12-08              -
-...
-Total: 6 bid(s)
+J-002        Beta supplies                      DOTD / OSP         open       2026-12-09              -
+-------------------------------------------------------------------------------------------------------
+Total: 1 bid(s)
 ```
 
 Sample mode:

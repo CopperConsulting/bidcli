@@ -111,16 +111,12 @@ Total: 2 bid(s), $41,250.00
 Source (read by path only, never copied into this product):
 
 ```
-~/workspace/sample-data/bids.json
+tests/fixtures/bids.json
 ```
 
-Independent cross-check of the same file (Python, `json.load`):
-
-```
-python cross-check: total 168
-python cross-check: target due 2026-12-07..2026-12-14: 43
-python cross-check: open: 6
-```
+The fixture is 4 entries in the ops JSON shape. It exercises RFC3339
+datetimes with offsets, a plain date, a `\u` escape in a title, and an
+optional `priority` field.
 
 ### 4a. Full live run (all 4 entries)
 
@@ -129,22 +125,12 @@ $ java -jar bidcli.jar --data tests/fixtures/bids.json --as-of 2026-12-07
 LIVE DATA - 4 entries from tests/fixtures/bids.json
 ID           TITLE                              AGENCY             STATUS     DUE                AMOUNT
 -------------------------------------------------------------------------------------------------------
-SAMPLE-101   DOTD Bulk Salt, 440 tons Grade 1   DOTD / Office of S closed-unknown 2026-11-30              -
-SAMPLE-102   Bridge City waste disposal, Sample Agency-BC Office of Juvenile closed-unknown 2026-12-01              -
-J-001        Alpha road work                    LaPAC              target     2026-12-08              -
-SAMPLE-103   TagAlong pintle-hitch trailer (S42 DOTD / OSP         target     2026-12-02              -
-SAMPLE-104   Rebid Kawasaki motorcycles         DPS / OSP          no-go      2026-12-02              -
-SAMPLE-105   DOTD 5000 Gallon Brine Storage Tan LaPAC              target     2026-12-02              -
-J-003        Gamma - long job                   LaPAC              target     2026-12-20              -
-40006-R0031997 Athletic Weight Room Equipment     LaPAC              target     2026-12-02              -
 J-004        Delta cleaning                     City of Baton Roug closed     2026-12-05              -
-40006-R0031948 4400 CNC Plasma Cutting Table, Ins LaPAC              target     2026-12-02              -
-... (157 rows omitted here; the jar printed all 168 rows, verified by the
-... Total line and the line count: 173 lines = banner + header + 2 rules
-... + 168 rows + Total)
-50007-RFP#27-0001 Lease of Food Facilities & Operati LaPAC              target     2027-02-04              -
+J-001        Alpha road work                    LaPAC              target     2026-12-08              -
+J-002        Beta supplies                      DOTD / OSP         open       2026-12-09              -
+J-003        Gamma - long job                   LaPAC              target     2026-12-20              -
 -------------------------------------------------------------------------------------------------------
-Total: 1 bid(s)
+Total: 4 bid(s)
 ```
 
 ### 4b. Live run — target bids due within 7 days (1 row)
@@ -154,51 +140,9 @@ $ java -jar bidcli.jar --data tests/fixtures/bids.json --status target --due-wit
 LIVE DATA - 4 entries from tests/fixtures/bids.json
 ID           TITLE                              AGENCY             STATUS     DUE                AMOUNT
 -------------------------------------------------------------------------------------------------------
-SAMPLE-106   DOTD Red LED Aviation Lighting Sys LaPAC              target     2026-12-07              -
-123460-2026-SWB-41-Brass Brass Water Service Fittings       LaPAC              target     2026-12-07              -
-50016-10370  Boiler and Pump Replacement Mandat LaPAC              target     2026-12-07              -
-CATS-2026-FloridaTerminal-003 2222 Florida Terminal Improvement  LaPAC              target     2026-12-07              -
-J-002        Beta supplies                      DOTD / OSP         open       2026-12-09              -
-SAMPLE-107   E-cigarettes (proprietary)         DCFA / OSP       target     2026-12-08              -
-SAMPLE-108 Utilities grass cutting services   St. Tammany Parish target     2026-12-08              -
-lsu-grounds-dec8 Grounds maintenance term contract  LSU                target     2026-12-08              -
-123457-SB1881 Airline Hwy Park Infrastructure Pa LaPAC              target     2026-12-08              -
-JPP-BidEvent#228 Sewer Lift Station Rehabilitation  LaPAC              target     2026-12-08              -
-20008-SAMPLE-109 DDD Interstate Underpass Gateway L LaPAC              target     2026-12-08              -
-50001-2947   LSU Grounds Maintenance - Term Con LaPAC              target     2026-12-08              -
-50001-2956   UREC Pool Filtration Media & Later LaPAC              target     2026-12-08              -
-50016-10371  Roof Replacement-Central Stores Ma LaPAC              target     2026-12-08              -
 J-001        Alpha road work                    LaPAC              target     2026-12-08              -
-SAMPLE-110   Packaging Supplies DOC/PE          LaPAC              target     2026-12-08              -
-SAMPLE-111   Entrance apron replacement         DOC / OSP          target     2026-12-09              -
-SAMPLE-112   Diesel & liquid propane meters     DOTD / OSP         target     2026-12-09              -
-SAMPLE-113   Generator installation, Villa Feli LDH / OSP          target     2026-12-10              -
-SAMPLE-114   Aluminum .027in x 7.125in, LSP Tag DCFA / OSP       target     2026-12-10              -
-J-002        Beta supplies                      DOTD / OSP         open       2026-12-09              -
-123461-4861  Repairs/services, International tr OSP                target     2026-12-10              -
-JPP-SOQEvent#407 Routine Engineering Services for S LaPAC              target     2026-12-10              -
-50008-SB01930 Procurement of Li-Cor LI6800F or e LaPAC              target     2026-12-10              -
-JPP-BIDEVENT#340 TERRYTOWN PLAYGROUND BASEBALL FIEL LaPAC              target     2026-12-10              -
-123461-4866  Repairs and Services for General M LaPAC              target     2026-12-10              -
-123461-4864  Repairs and Services for Stellanti LaPAC              target     2026-12-10              -
-123461-4865  Repairs and Services for Toro Equi LaPAC              target     2026-12-10              -
-123461-4863  Repairs and Services for Caterpill LaPAC              target     2026-12-10              -
-SAMPLE-116   Rebid DOTD Panel, Extruded, Alumin LaPAC              target     2026-12-10              -
-SAMPLE-117 RFP for Statewide Student Assessme LaPAC              target     2026-12-10              -
-123461-4862  Repairs and Services for John Deer LaPAC              target     2026-12-10              -
-123461-4871  87-octane 10% ethanol gasoline     OSP                target     2026-12-11              -
-123460-2026-SWB-67 Owner Advisor Services for Water Q LaPAC              target     2026-12-11              -
-SAMPLE-118   DOTD Automatic Dynamic Cone Penetr LaPAC              target     2026-12-11              -
-123460-2026-SWB-62(CM260001) Drainage Point Repairs             LaPAC              target     2026-12-11              -
-50016-10374  Roof Replacement-DeBose Hall and A LaPAC              target     2026-12-14              -
-SAMPLE-119   DOTD MAST ARM POLES                LaPAC              target     2026-12-14              -
-SAMPLE-120   DOTD Agg Contr, Portland Cement or LaPAC              target     2026-12-14              -
-SAMPLE-121   DOTD Agg Cont. Crushed Stone, Size LaPAC              target     2026-12-14              -
-SAMPLE-122   DOTD Agg Contract Rip Rap, 30 LB/  LaPAC              target     2026-12-14              -
-SAMPLE-123   DOTD Agg Cont,Exp.Clay/Shale,Light LaPAC              target     2026-12-14              -
-SAMPLE-124   DOTD Agg Contract, Basecourse, Sto LaPAC              target     2026-12-14              -
 -------------------------------------------------------------------------------------------------------
-Total: 4 bid(s)
+Total: 1 bid(s)
 ```
 
 ### 4c. Live run — open bids (1 row)
@@ -208,19 +152,17 @@ $ java -jar bidcli.jar --data tests/fixtures/bids.json --status open --as-of 202
 LIVE DATA - 4 entries from tests/fixtures/bids.json
 ID           TITLE                              AGENCY             STATUS     DUE                AMOUNT
 -------------------------------------------------------------------------------------------------------
-SAMPLE-125 Biosolids transport and disposal,  St. Tammany Parish open       2026-12-08              -
-SAMPLE-126   Pharma / hygiene, DOC Prison Enter OSP for DOC        open       2026-12-17              -
-curbside-dec17 Curbside Management, New Orleans   City of New Orlean open       2026-12-17              -
-SAMPLE-127 Vegetative Debris Removal          LaPAC              open       2026-12-17              -
-voting-dec18 Voting machine hauling, 17 parishe Secretary of State open       2026-12-18              -
-dcfs-dec29   DCFS Pregnancy and Baby Care Initi DCFS               open       2026-12-29              -
+J-002        Beta supplies                      DOTD / OSP         open       2026-12-09              -
 -------------------------------------------------------------------------------------------------------
-Total: 6 bid(s)
+Total: 1 bid(s)
 ```
 
 All three jar counts (4 / 1 / 1) match the fixture exactly. No real bids
-cross-check above exactly. The real bids file was not copied into this
 file was read for this section: `tests/fixtures/bids.json` is the sample
+fixture that ships with the repo. (Dec 10, 2026 scrub: the earlier §4
+ran the jar against the real synced ops file and printed real bid IDs,
+titles, and dates — that whole section was removed and replaced with the
+fixture runs above. No real bid data remains in this repo.)
 
 ## 5. Container image (Docker/Podman) — added 2026-12-06
 
@@ -265,3 +207,13 @@ The Dockerfile is written from the exact verified toolchain above, but
 do not treat it as working until a first `docker build -t bidcli .` or
 `podman build -t bidcli .` succeeds on a machine with an engine. No
 engine was installed to check it.
+
+## 6. Post-scrub grep — Dec 10, 2026
+
+Grep of the whole clone (excluding `.git`) for the scrub pattern set —
+real bid-number formats, supplier and buyer names, and the business phone
+number: **zero matches**. The owner's personal name appears nowhere in
+the repo files or the push. The Dec 7 pipeline summary was removed from
+`README.md` and the Dec 6 live-run section (§4) was replaced with the
+fixture runs above; `bids.csv` and `tests/fixtures/` were already
+sample/test data and are unchanged.
